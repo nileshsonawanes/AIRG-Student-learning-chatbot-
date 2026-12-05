@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#6558e8" />
+  <title>AIR G | Learning Assistant</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-mark">✦</div>
+        <div><strong>AIR G</strong><span>LEARNING ASSISTANT</span></div>
+      </div>
+      <button class="new-chat" id="newChatBtn"><span>＋</span> New conversation</button>
+      <div class="side-label">YOUR LEARNING SPACE</div>
+      <div class="history-list" id="historyList"></div>
+      <div class="sidebar-bottom">
+        <div class="privacy-note"><span>🔒</span><div><b>Your learning, your space</b><small>Chats are saved on this device.</small></div></div>
+        <div class="profile"><div class="avatar">🎓</div><div><b>Student</b><small>Curious mind · Bright future</small></div></div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="mobile-menu" id="menuBtn" aria-label="Open menu">☰</button>
+        <div class="breadcrumb"><span>Learning Space</span><i>/</i><b id="topTitle">New conversation</b></div>
+        <div class="top-actions"><span class="online-dot"></span><span id="modelStatus">Connecting to AI</span></div>
+      </header>
+
+      <section class="workspace">
+        <div class="welcome" id="welcome">
+          <div class="welcome-pill"><span>✦</span> YOUR PERSONAL AI STUDY BUDDY</div>
+          <h1>Hey there, <em>learner!</em><br>What shall we discover today?</h1>
+          <p>Ask anything. Explore every subject. Learn at your own pace.</p>
+
+          <div class="setup-row">
+            <label>YOUR CLASS
+              <select id="gradeSelect">
+                <option value="1">Class 1</option><option value="2">Class 2</option>
+                <option value="3">Class 3</option><option value="4">Class 4</option>
+                <option value="5" selected>Class 5</option><option value="6">Class 6</option>
+                <option value="7">Class 7</option><option value="8">Class 8</option>
+                <option value="9">Class 9</option><option value="10">Class 10</option>
+              </select>
+            </label>
+            <label>SUBJECT
+              <select id="subjectSelect">
+                <option>General</option><option>Mathematics</option><option>Science</option>
+                <option>English</option><option>Social Science</option><option>Computer Science</option>
+                <option>Artificial Intelligence</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="section-heading"><div><b>Choose your adventure</b><small>Tap a topic to start learning</small></div><span>✧</span></div>
+          <div class="suggestion-grid">
+            <button class="suggestion" data-prompt="Explain fractions with a simple real-life example."><span class="suggestion-icon purple">➗</span><b>Maths made easy</b><small>Understand tricky problems step by step</small><span class="suggestion-arrow">↗</span></button>
+            <button class="suggestion" data-prompt="Teach me an interesting science concept with a fun example."><span class="suggestion-icon orange">⚗</span><b>Science explorer</b><small>Discover how the world works</small><span class="suggestion-arrow">↗</span></button>
+            <button class="suggestion" data-prompt="Create a 5-question multiple-choice quiz for my class and subject. Ask one question at a time."><span class="suggestion-icon green">✎</span><b>Quick quiz</b><small>Test what you know and learn more</small><span class="suggestion-arrow">↗</span></button>
+            <button class="suggestion" data-prompt="Explain what Artificial Intelligence is using a short story and everyday examples."><span class="suggestion-icon blue">✦</span><b>Explore AI</b><small>Meet the technology shaping tomorrow</small><span class="suggestion-arrow">↗</span></button>
+          </div>
+          <div class="daily-tip"><span>💡</span><div><b>A little learning every day goes a long way.</b><small>There are no silly questions here. Stay curious!</small></div></div>
+        </div>
+
+        <div class="chat-area hidden" id="chatArea">
+          <div class="messages" id="messages"></div>
+        </div>
+      </section>
+
+      <footer class="composer-wrap">
+        <div class="composer">
+          <textarea id="messageInput" rows="1" placeholder="Ask your learning buddy anything..."></textarea>
+          <div class="composer-tools">
+            <div class="tool-left"><span class="safe-label">✦ Made for curious minds</span></div>
+            <div class="tool-right">
+              <button class="voice-btn" id="voiceBtn" title="Speak your question" aria-label="Speak your question">🎙</button>
+              <button class="send-btn" id="sendBtn" title="Send message" aria-label="Send message">↑</button>
+            </div>
+          </div>
+        </div>
+        <p class="disclaimer">AI can make mistakes. Check important schoolwork with your teacher.</p>
+      </footer>
+    </main>
+  </div>
+  <div class="toast" id="toast"></div>
+  <script src="script.js"></script>
+</body>
+</html>
